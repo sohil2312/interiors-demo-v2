@@ -141,6 +141,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 /* Intro line: Faulkner Architects headline (research/component-specs/intro/spec.md). Söhne 300 → Plus Jakarta Sans 300 */
 .c-intro{margin:120px 0;padding:0 120px;text-align:center;font:300 24px/36px var(--sans);letter-spacing:.02em;color:var(--muted)}
 @media (max-width:767px){.c-intro{margin:80px 0;padding:0 32px;font-size:16px;line-height:24px}}
+
+.c-intro{margin:96px 0;padding:0 80px;text-align:left;font:400 30px/40px var(--serif);color:var(--ink)}
+@media(max-width:767px){.c-intro{margin:72px 0;padding:0 20px;font-size:24px;line-height:32px}}
 /* ---- reviews ---- */
 /* Reviews band: The Teak Stories "Clients" (research/component-specs/reviews/spec.md). Tinted band → Niora bg-cream-alt/40 */
 .c-rev{background:var(--band);padding:144px 0;font:300 16px/24px var(--sans)}
@@ -160,6 +163,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 }
 /* UX gate: sentences are 16px or more on phones (T09) */
 @media (max-width:767px){.c-rev figcaption,.c-rev .note{font-size:16px;line-height:24px}}
+
+.c-rev{padding:96px 0}.c-rev .head,.c-rev h2{font-size:16px;line-height:24px}.c-rev figcaption{font-size:16px;color:var(--muted)}
+@media(max-width:767px){.c-rev{padding:72px 0}.c-rev .head{gap:0}.c-rev ul{gap:0;margin-top:32px}.c-rev li{padding:24px 0;border-top:1px solid var(--rule)}.c-rev blockquote{font-size:24px;line-height:32px}.c-rev figcaption{margin-top:12px}}
 /* ---- services ---- */
 /* Services: Anivaro "What we do" (research/component-specs/services/spec.md). Warm band → Niora band, white cards → Niora linen, Playfair → Cormorant (+10% size for x-height, same line heights) */
 .c-svc{background:var(--band);padding:128px 0}
@@ -223,17 +229,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 }
 /* UX gate: sentences are 16px or more on phones (T09) */
 @media (max-width:767px){.c-proj .meta,.c-proj .desc{font-size:16px;line-height:24px}}
+
+@media(max-width:767px){.c-proj{padding-bottom:72px}.c-proj .head{margin-bottom:32px}.c-proj h2{padding-top:0}.c-proj .grid{gap:56px}.c-proj .cap{margin-top:16px}.c-proj .desc{margin-top:8px}}
 /* ---- why ---- */
 /* Why us: Kalavya Atelier "The Kalavya Difference" (research/component-specs/why/spec.md). Gradient band → Niora band; Aragusha → Cormorant (+8%); Manrope → Plus Jakarta Sans. Lead + 5 rows restored from the Kalavya composition. */
 .c-why{background:var(--band);padding:56px 76px;font:300 16px/27.2px var(--sans)}
 .c-why .shell{display:grid;grid-template-columns:414fr 648fr;gap:20px 64px;align-items:center;max-width:1126px;margin:0 auto}
 .c-why .intro{max-width:540px}
 /* kicker cut (Hallmark 54/67); its 20.4px line + 8px gap is kept as space */
-.c-why h2{padding-top:28px;font:400 36px/35.35px var(--serif);letter-spacing:-.008em}
+.c-why h2{max-width:340px;padding-top:28px;font:400 36px/35.35px var(--serif);letter-spacing:-.008em}
 .c-why .lead{max-width:490px;margin-top:16px;font:300 16px/25.92px var(--sans);color:var(--muted)}
 .c-why ol{border-top:1px solid var(--rule)}
-.c-why li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--rule)}
-.c-why .n{font:700 14px/14px var(--sans);color:var(--terracotta-text)}
+.c-why li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--rule)}
+.c-why .n{font:700 14px/14px var(--sans);color:var(--terracotta-text);font-variant-numeric:tabular-nums}
 .c-why h3{font:400 20px/21.11px var(--serif);letter-spacing:-.004em;text-wrap:balance}
 .c-why .close{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:16px;border-top:1px solid var(--rule)}
 .c-why .close p{max-width:710px;font:400 24px/28.59px var(--serif);letter-spacing:-.006em}
@@ -244,12 +252,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 @media (max-width:767px){
   .c-why{padding:36px 20px 40px}
   .c-why .shell{grid-template-columns:minmax(0,1fr);gap:24px 40px}
-  .c-why h2{font-size:36px;line-height:35.34px}
+  .c-why h2{max-width:none;font-size:36px;line-height:35.34px}
   .c-why .lead{margin-top:16px;font-size:16px;line-height:25.9px}
   .c-why li{grid-template-columns:27px minmax(0,1fr);gap:8px;padding:12px 0}
   .c-why .close{flex-direction:column;align-items:flex-start;gap:20px;padding-top:24px}
   .c-why .close p{font-size:24px;line-height:28.4px}
 }
+
+.c-why{padding-top:72px;padding-bottom:72px}.c-why h2{padding-top:0}.c-why li{padding:16px 4px}
+@media(max-width:767px){.c-why{padding:56px 20px}.c-why li{padding:20px 0}.c-why h3{font-size:20px;line-height:24px}}
 /* ---- process ---- */
 /* Process: Atelier Mayne "The process" (research/component-specs/process/spec.md). Mayne cream → Niora cream; olive ink → Niora ink; rust → terracotta; Editors Note → Cormorant (+10%); Instrument Sans → Plus Jakarta Sans */
 .c-proc{padding:112px 80px;background:var(--cream);font:400 16px/25.6px var(--sans)}
@@ -269,6 +280,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
   .c-proc ol{grid-template-columns:minmax(0,1fr);border-top:0}
   .c-proc li{padding:36px 24px 36px 0;border-right:0;border-top:1px solid var(--rule)}
 }
+
+.c-proc{padding-top:96px;padding-bottom:96px}
+.c-proc h2{font-size:44px;line-height:48px;padding-top:0;margin-bottom:48px}
+.c-proc .num{color:var(--terracotta-text);font-size:36px;line-height:40px;font-variant-numeric:tabular-nums}
+.c-proc p{font-size:16px;line-height:24px}
+.c-proc li{padding:44px 24px 44px 0}
+.c-proc li+li{padding-left:24px}
+@media(max-width:767px){
+  .c-proc{padding:72px 20px}
+  .c-proc h2{font-size:30px;line-height:36px;margin-bottom:32px}
+  .c-proc li,.c-proc li+li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;padding:20px 16px 20px 0;border-right:0;border-bottom:1px solid var(--rule)}
+  .c-proc .num{grid-column:1;grid-row:1 / 3;margin:0}
+  .c-proc .rule{display:none}
+  .c-proc h3{grid-column:2;margin:0 0 4px;line-height:28px}
+  .c-proc p{grid-column:2}
+}
 /* ---- studio ---- */
 /* Studio story: Atelier Mayne "The practice" (research/component-specs/studio/spec.md). Same mapping as process; the italic second heading line becomes roman 300 in muted */
 .c-studio{display:grid;grid-template-columns:minmax(0,425fr) minmax(0,595fr);gap:100px;align-items:start;padding:112px 80px;background:var(--cream);font:400 16px/25.6px var(--sans)}
@@ -278,7 +305,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 .c-studio .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--rule)}
 .c-studio .stat{padding:24px 24px 24px 0;border-right:1px solid var(--rule)}
 .c-studio .stat+.stat{padding:24px 24px;border-right:0}
-.c-studio .val{font:400 44px/40px var(--serif);color:var(--terracotta-text)}
+.c-studio .val{font:400 44px/40px var(--serif);color:var(--terracotta-text);font-variant-numeric:tabular-nums}
 .c-studio .lab,.c-studio .role{overflow-wrap:anywhere}
 .c-studio .lab{margin-top:4px;font-size:14px;line-height:18.67px;color:var(--muted)}
 .c-studio .text{padding-top:16px}
@@ -297,6 +324,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 }
 /* UX gate: sentences are 16px or more on phones (T09) */
 @media (max-width:767px){.c-studio .lab,.c-studio .role{font-size:16px;line-height:24px}}
+
+.c-studio{padding-top:96px;padding-bottom:96px}.c-studio h2,.c-studio .lite{font-size:44px;line-height:48px}.c-studio h2{padding-top:0}.c-studio .pull{margin-bottom:0}.c-studio .founder{margin-top:20px;padding-top:20px}
+@media(max-width:767px){.c-studio{gap:32px;padding:72px 20px}.c-studio h2,.c-studio .lite{font-size:30px;line-height:36px}.c-studio .text{padding-top:0}}
 /* ---- enquiry ---- */
 /* Enquiry banner: House of Honey Ortega collection (research/component-specs/enquiry/spec.md). Full-bleed photo, card in cols 2–11, padding 102/8 (phone 96/8). Pink #edccbe → terracotta 25% on cream (same 1.35:1 step vs cream). Flower is a photo, not SVG: no ornament added. */
 .c-enq{position:relative;padding:104px 8px;overflow:hidden;color:var(--ink)}
@@ -325,6 +355,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 }
 /* UX gate: sentences are 16px or more on phones (T09) */
 @media (max-width:767px){.c-enq .go{font-size:16px;line-height:20px}}
+
+@media(max-width:767px){.c-enq{padding:72px 8px}.c-enq h2{font-size:36px;line-height:36px}.c-enq .act{margin-top:32px}.c-enq .go{display:flex;width:100%;justify-content:center}}
 /* ---- footer ---- */
 /* Footer: Faulkner Architects footer (research/component-specs/footer/spec.md). Söhne → Plus Jakarta Sans; grey → Niora muted */
 .c-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 32px 32px;font:400 14px/19.6px var(--sans);letter-spacing:.03em;color:var(--muted)}
@@ -335,11 +367,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 .c-foot .right{display:flex;gap:20px;align-items:flex-end}
 @media (max-width:1023px){.c-foot ul a{min-height:44px;padding:0 8px}.c-foot ul{gap:8px}}
 @media (max-width:767px){
-  .c-foot{flex-direction:column;align-items:center;padding:0 20px 20px;font-size:14px;line-height:16.33px;letter-spacing:.025em;gap:12px;text-align:center}
-  .c-foot .right{flex-direction:column;align-items:center;gap:8px}
+  .c-foot{flex-direction:column;align-items:center;padding:0 20px 20px;font-size:14px;line-height:16.33px;letter-spacing:.025em;gap:4px;text-align:center}
+  .c-foot .right{display:block;max-width:350px}
+  .c-foot .right p{display:inline}
+  .c-foot .right p+p::before{content:" · "}
 }
 /* UX gate: sentences are 16px or more on phones (T09) */
 @media (max-width:767px){.c-foot p{font-size:16px;line-height:24px}}
+
+.c-foot{border-top:1px solid var(--rule);padding-top:20px;letter-spacing:0}.c-foot ul{justify-content:flex-start}.c-foot a{justify-content:flex-start}.c-foot a[href^="https"]::before{content:"↗";order:1;margin-left:8px}
+@media(max-width:767px){.c-foot{align-items:stretch;text-align:left;gap:24px;padding:0 20px 32px;font-size:16px;line-height:24px}.c-foot ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.c-foot li{min-width:0;border-bottom:1px solid var(--rule)}.c-foot a{overflow-wrap:anywhere}.c-foot ul a{min-height:48px;padding:0}.c-foot .right{max-width:none}.c-foot .right p{display:block}.c-foot .right p+p{margin-top:8px}.c-foot .right p+p::before{content:none}}
 .skip{position:absolute;left:16px;top:8px;z-index:60;padding:12px 16px;background:var(--brown);color:var(--cream);transform:translateY(-200%)}.skip:focus{transform:none}
 </style>
 </head>
