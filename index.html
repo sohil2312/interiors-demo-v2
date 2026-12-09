@@ -70,11 +70,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 
 /* ---- nav ---- */
 /* Menu bar: Niora Studio header (research/component-specs/nav/spec.md) */
-.c-nav{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--rule)} /* Niora: cream at 85% + blur(24px); solid here (QC bans backdrop blur), same colour at the top of the page */
-.c-nav .in{max-width:1280px;margin:0 auto;padding:0 48px;min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;row-gap:4px} /* wraps instead of overflowing when text is enlarged */
+/* Niora: cream at 85% + blur(24px); solid here (QC bans backdrop blur), same colour at the top of the page */
+/* wraps instead of overflowing when text is enlarged */
+/* Hallmark · waive 67 · .wordmark is the only text in capitals on the page · Niora's wordmark tracking is kept for the Sutar & Co. name only */
+/* 44px hit area */
+/* 44px controls below desktop */
+.c-nav{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--rule)}
+.c-nav .in{max-width:1280px;margin:0 auto;padding:0 48px;min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;row-gap:4px}
 .c-nav .logo{display:flex;align-items:center;gap:12px;min-height:44px}
 .c-nav .logo-mark{width:34px;height:40px;display:grid;place-items:center;font:500 36px/1 var(--serif)}
-/* Hallmark · waive 67 · .wordmark is the only text in capitals on the page · Niora's wordmark tracking is kept for the Sutar & Co. name only */
 .c-nav .wordmark{font:500 14px/20px var(--serif);letter-spacing:.32em;text-transform:uppercase}
 .c-nav .links{display:flex;min-height:44px;align-items:center;gap:28px;font:400 14px/18.67px var(--mono)}
 .c-nav .links a{display:inline-flex;align-items:center;min-height:28px;color:var(--ink-75);border-bottom:1px solid transparent;transition:color .3s var(--ease),border-color .3s var(--ease)}
@@ -86,29 +90,48 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 .c-nav .cta{position:relative;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:9999px;background:var(--brown);color:var(--cream);font:500 14px/18.67px var(--sans);box-shadow:0 1px 2px var(--shadow-hair);transition:background-color .3s var(--ease)}
 .c-nav .cta:hover{background:var(--ink)}
 .c-nav .cta svg{width:12px;height:12px}
-.c-nav .short,.c-nav .menu{display:none}
-.c-nav .menu{position:relative;padding:8px;border:0;background:none;cursor:pointer}
+.c-nav .short{display:none}
+.c-nav .menu{display:none;position:relative;padding:8px;border:0;background:none;cursor:pointer}
 .c-nav .menu svg{display:block;width:22px;height:22px}
-.c-nav .menu .x,.c-nav .menu[aria-expanded="true"] .bars{display:none}.c-nav .menu[aria-expanded="true"] .x{display:block}
-.c-nav .cta::after,.c-nav .menu::after{content:"";position:absolute;inset:-6px -2px} /* 44px hit area */
+.c-nav .menu .x{display:none}
+.c-nav .menu[aria-expanded="true"] .bars{display:none}
+.c-nav .menu[aria-expanded="true"] .x{display:block}
+.c-nav .cta::after{content:"";position:absolute;inset:-6px -2px}
+.c-nav .menu::after{content:"";position:absolute;inset:-6px -2px}
 .c-nav .cta:focus-visible{border-radius:9999px}
 .c-nav .drawer{display:flex;flex-direction:column;border-top:1px solid var(--rule);background:var(--veil);padding:8px 16px 16px}
 .c-nav .drawer[hidden]{display:none}
 .c-nav .drawer a{padding:12px 0;font:400 14px/20px var(--mono);color:var(--ink-75);border-bottom:1px solid var(--rule)}
-@media (max-width:1279px){.c-nav .links{display:none}.c-nav .menu{display:block}.c-nav .right{margin-left:auto}}
-@media (max-width:1023px){.c-nav .cta{min-height:44px}.c-nav .menu{width:44px;height:44px;padding:12px}} /* 44px controls below desktop */
-@media (max-width:767px){.c-nav .clock{display:none}}
+@media (max-width:1279px){
+.c-nav .links{display:none}
+.c-nav .menu{display:block}
+.c-nav .right{margin-left:auto}
+}
+@media (max-width:1023px){
+.c-nav .cta{min-height:44px}
+.c-nav .menu{width:44px;height:44px;padding:12px}
+}
+@media (max-width:767px){
+.c-nav .clock{display:none}
+}
 @media (max-width:639px){
-  .c-nav .in{padding:0 20px}.c-nav .logo{gap:8px}.c-nav .logo-mark{width:30px;height:36px;font-size:30px}
-  .c-nav .wordmark{font-size:14px;line-height:14px;letter-spacing:.16em}
-  .c-nav .right{gap:8px}.c-nav .cta{padding:8px 12px;gap:8px;font-size:14px;line-height:21px}
-  .c-nav .long{display:none}.c-nav .short{display:inline}
+.c-nav .in{padding:0 20px}
+.c-nav .logo{gap:8px}
+.c-nav .logo-mark{width:30px;height:36px;font-size:30px}
+.c-nav .wordmark{font-size:14px;line-height:14px;letter-spacing:.16em}
+.c-nav .right{gap:8px}
+.c-nav .cta{padding:8px 12px;gap:8px;font-size:14px;line-height:21px}
+.c-nav .long{display:none}
+.c-nav .short{display:inline}
 }
 /* ---- hero ---- */
 /* Hero A: Niora Studio section#hero (research/component-specs/hero-niora/spec.md), cream page, 4:5 photo card */
 /* Hallmark · dismissed F24 · Niora photo card is measured with a 1px hairline and a 0 40px 80px -30px brown shadow together */
+/* Niora overflows 192px; kept inside the section so the page does not scroll sideways */
+/* 44px hit area if the line wraps short */
+/* UX gate: sentences are 16px or more on phones (T09) */
 .c-hero-a{position:relative;min-height:90dvh;display:flex;align-items:center;padding:120px 0 64px;overflow:hidden}
-.c-hero-a .blob{position:absolute;top:-152px;right:0;width:750px;height:750px;border-radius:50%;background:var(--sand-wash);z-index:-1;pointer-events:none} /* Niora overflows 192px; kept inside the section so the page does not scroll sideways */
+.c-hero-a .blob{position:absolute;top:-152px;right:0;width:750px;height:750px;border-radius:50%;background:var(--sand-wash);z-index:-1;pointer-events:none}
 .c-hero-a .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:center;max-width:1280px;margin:0 auto;padding:0 48px;width:100%}
 .c-hero-a .copy{grid-column:span 7}
 .c-hero-a h1{font:300 60px/60px var(--serif);letter-spacing:-1.5px}
@@ -120,7 +143,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 .c-hero-a .btn-primary:hover{background:var(--ink)}
 .c-hero-a .btn-ghost{color:var(--brown);border:1px solid var(--rule-strong)}
 .c-hero-a .btn-ghost:hover{background:var(--cream-alt)}
-.c-hero-a .btn::after{content:"";position:absolute;inset:-2px} /* 44px hit area if the line wraps short */
+.c-hero-a .btn::after{content:"";position:absolute;inset:-2px}
 .c-hero-a .shot{grid-column:span 5;position:relative}
 .c-hero-a .card{position:relative;aspect-ratio:4/5;border:1px solid var(--rule);border-radius:2px;overflow:hidden;box-shadow:0 40px 80px -30px var(--card-shadow)}
 .c-hero-a .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--scrim-hero) 0%,var(--scrim-hero) 24%,transparent 62%);pointer-events:none}
@@ -129,58 +152,75 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 .c-hero-a .cap .k{font:400 14px/18.67px var(--sans);color:var(--cream)}
 .c-hero-a .cap p{margin-top:4px;font:400 20px/28px var(--serif)}
 @media (max-width:767px){
-  .c-hero-a{padding:100px 0 64px}
-  .c-hero-a .blob{top:-72px;right:0;left:auto;width:350px;height:350px}
-  .c-hero-a .in{grid-template-columns:minmax(0,1fr);gap:48px;padding:0 20px}
-  .c-hero-a .copy,.c-hero-a .shot{grid-column:auto}
-  .c-hero-a h1{font-size:36px;line-height:38.16px;letter-spacing:-.9px}
+.c-hero-a{padding:100px 0 64px}
+.c-hero-a .blob{top:-72px;right:0;left:auto;width:350px;height:350px}
+.c-hero-a .in{grid-template-columns:minmax(0,1fr);gap:48px;padding:0 20px}
+.c-hero-a .copy{grid-column:auto}
+.c-hero-a .shot{grid-column:auto}
+.c-hero-a h1{font-size:36px;line-height:38.16px;letter-spacing:-.9px}
+.c-hero-a .btn{font-size:16px;line-height:20px}
 }
-/* UX gate: sentences are 16px or more on phones (T09) */
-@media (max-width:767px){.c-hero-a .btn{font-size:16px;line-height:20px}}
 /* ---- intro ---- */
 /* Intro line: Faulkner Architects headline (research/component-specs/intro/spec.md). Söhne 300 → Plus Jakarta Sans 300 */
-.c-intro{margin:120px 0;padding:0 120px;text-align:center;font:300 24px/36px var(--sans);letter-spacing:.02em;color:var(--muted)}
-@media (max-width:767px){.c-intro{margin:80px 0;padding:0 32px;font-size:16px;line-height:24px}}
-
-.c-intro{margin:96px 0;padding:0 80px;text-align:left;font:400 30px/40px var(--serif);color:var(--ink)}
-@media(max-width:767px){.c-intro{margin:72px 0;padding:0 20px;font-size:24px;line-height:32px}}
+.c-intro{letter-spacing:.02em;margin:96px 0;padding:0 80px;text-align:left;font:400 30px/40px var(--serif);color:var(--ink)}
+@media(max-width:767px){
+.c-intro{margin:72px 0;padding:0 20px;font-size:24px;line-height:32px}
+}
+@media(min-width:768px){
+.c-intro{border-top:1px solid var(--rule);background:var(--brown);color:var(--cream);margin:0;max-width:none;padding:120px 48px;font-size:60px;line-height:1.05;border:0}
+.c-intro p{padding-top:32px;max-width:1000px;padding:32px 0 0;border-top:1px solid var(--rule-on-dark)}
+}
 /* ---- reviews ---- */
 /* Reviews band: The Teak Stories "Clients" (research/component-specs/reviews/spec.md). Tinted band → Niora bg-cream-alt/40 */
-.c-rev{background:var(--band);padding:144px 0;font:300 16px/24px var(--sans)}
-.c-rev .wrap{max-width:1440px;margin:0 auto;padding:0 52px}
 /* the eyebrow slot holds the real (small) heading and the sample note, sentence case, no tracking */
-.c-rev .head{display:flex;gap:8px;align-items:baseline;margin-top:8px;font-size:14px;line-height:17.77px}
-.c-rev h2{font:500 14px/17.77px var(--sans);color:var(--ink)}
+/* UX gate: sentences are 16px or more on phones (T09) */
+.c-rev{background:var(--band);font:300 16px/24px var(--sans);padding:96px 0}
+.c-rev .wrap{max-width:1440px;margin:0 auto;padding:0 52px}
+.c-rev .head{display:flex;gap:8px;align-items:baseline;margin-top:8px;font-size:16px;line-height:24px}
+.c-rev h2{font:500 14px/17.77px var(--sans);color:var(--ink);font-size:16px;line-height:24px}
 .c-rev .note{color:var(--muted)}
 .c-rev ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px;margin-top:40px}
 .c-rev blockquote{font:300 24px/33px var(--serif);color:var(--ink)}
-.c-rev figcaption{margin-top:24px;font-size:14px;line-height:20px;color:var(--ink)}
+.c-rev figcaption{margin-top:24px;line-height:20px;font-size:16px;color:var(--muted)}
 .c-rev figcaption span{color:var(--muted)}
-@media (max-width:767px){
-  .c-rev{padding:112px 0}.c-rev .wrap{padding:0 20px}
-  .c-rev .head{flex-direction:column;gap:2px}
-  .c-rev ul{grid-template-columns:minmax(0,1fr)}
+@media(max-width:767px){
+.c-rev{padding:72px 0}
+.c-rev .wrap{padding:0 20px}
+.c-rev .head{flex-direction:column;gap:0}
+.c-rev ul{grid-template-columns:minmax(0,1fr);gap:0;margin-top:32px}
+.c-rev figcaption{font-size:16px;line-height:24px;margin-top:12px}
+.c-rev .note{font-size:16px;line-height:24px}
+.c-rev li{padding:24px 0;border-top:1px solid var(--rule)}
+.c-rev blockquote{font-size:24px;line-height:32px}
 }
-/* UX gate: sentences are 16px or more on phones (T09) */
-@media (max-width:767px){.c-rev figcaption,.c-rev .note{font-size:16px;line-height:24px}}
-
-.c-rev{padding:96px 0}.c-rev .head,.c-rev h2{font-size:16px;line-height:24px}.c-rev figcaption{font-size:16px;color:var(--muted)}
-@media(max-width:767px){.c-rev{padding:72px 0}.c-rev .head{gap:0}.c-rev ul{gap:0;margin-top:32px}.c-rev li{padding:24px 0;border-top:1px solid var(--rule)}.c-rev blockquote{font-size:24px;line-height:32px}.c-rev figcaption{margin-top:12px}}
+@media(min-width:768px){
+.c-rev{padding:120px 0}
+.c-rev .wrap{padding:0 48px}
+.c-rev ul{gap:64px;margin-top:40px;grid-template-columns:7fr 5fr;column-gap:96px;row-gap:0}
+.c-rev li{border-top:1px solid var(--rule);padding-top:24px}
+.c-rev blockquote{font-size:30px;line-height:40px}
+.c-rev figcaption{line-height:24px;margin-top:24px}
+.c-rev li:first-child{grid-row:span 2}
+.c-rev li:not(:first-child){padding:24px 0 32px}
+.c-rev li:first-child blockquote{font-size:44px;line-height:1.12}
+.c-rev li:not(:first-child) blockquote{font-size:24px;line-height:1.25}
+}
 /* ---- services ---- */
 /* Services: Anivaro "What we do" (research/component-specs/services/spec.md). Warm band → Niora band, white cards → Niora linen, Playfair → Cormorant (+10% size for x-height, same line heights) */
+/* eyebrow cut (Hallmark 54/67); its 17.28px line + 16px gap is kept as space above the h2 */
+/* 44px hit area */
+/* UX gate: sentences are 16px or more on phones (T09) */
 .c-svc{background:var(--band);padding:128px 0}
 .c-svc .wrap{max-width:1440px;margin:0 auto;padding:0 64px}
 .c-svc .head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
-/* eyebrow cut (Hallmark 54/67); its 17.28px line + 16px gap is kept as space above the h2 */
 .c-svc h2{max-width:768px;padding-top:32px;font:400 60px/57.27px var(--serif);letter-spacing:-.01em}
 .c-svc .all{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:28px;padding-bottom:4px;border-bottom:1px solid var(--ink);font:500 14px/17.77px var(--sans)}
 .c-svc .all svg{width:14px;height:14px}
-.c-svc .all::after{content:"";position:absolute;inset:-11px 0} /* 44px hit area */
+.c-svc .all::after{content:"";position:absolute;inset:-11px 0}
 .c-svc .grid{margin-top:64px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.c-svc .card a{display:block;height:100%;background:var(--linen)}
+.c-svc .card a{display:block;height:100%;background:var(--linen);transition:background-color .3s var(--ease)}
 .c-svc .ph{aspect-ratio:3/4;overflow:hidden;background:var(--cream-alt)}
 .c-svc .ph img{width:100%;height:100%;object-fit:cover}
-.c-svc .card a{transition:background-color .3s var(--ease)}
 .c-svc .card a:hover{background:var(--cream)}
 .c-svc .cap{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 0 8px}
 .c-svc h3{font:500 24px/30.55px var(--serif);letter-spacing:-.01em}
@@ -188,25 +228,42 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 .c-svc .cap svg{flex:none;width:16px;height:16px;margin-top:4px;transition:transform .15s var(--ease)}
 .c-svc .card a:hover .cap svg{transform:translateX(4px)}
 .c-svc a:focus-visible{outline-offset:4px}
-@media (max-width:1023px){.c-svc .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.c-svc .all{padding-top:24px;margin-top:-24px}}
-@media (max-width:767px){
-  .c-svc{padding:96px 0}.c-svc .wrap{padding:0 20px}
-  .c-svc .head{flex-direction:column;align-items:flex-start}
-  .c-svc h2{font-size:36px;line-height:34.02px}
-  .c-svc .grid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1023px){
+.c-svc .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c-svc .all{padding-top:24px;margin-top:-24px}
 }
-/* UX gate: sentences are 16px or more on phones (T09) */
-@media (max-width:767px){.c-svc .cap p{font-size:16px;line-height:24px}}
+@media(max-width:767px){
+.c-svc{padding:96px 0}
+.c-svc .wrap{padding:0 20px}
+.c-svc .head{flex-direction:column;align-items:flex-start}
+.c-svc h2{font-size:36px;line-height:34.02px}
+.c-svc .grid{grid-template-columns:minmax(0,1fr)}
+.c-svc .cap p{font-size:16px;line-height:24px}
+}
+@media(min-width:768px){
+.c-svc{background:var(--cream);padding:120px 0}
+.c-svc .wrap{padding:0 48px}
+.c-svc .grid{gap:24px;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));align-items:start}
+.c-svc h3{font-size:20px;line-height:28px}
+.c-svc .cap p{font-size:16px;line-height:24px}
+.c-svc .card:nth-child(2){margin-top:40px}
+.c-svc .card:nth-child(3){margin-top:80px}
+.c-svc .card:nth-child(4){margin-top:120px}
+.c-svc .card:first-child .ph{aspect-ratio:1/1}
+.c-svc .card:nth-child(3) .ph{aspect-ratio:4/5}
+}
 /* ---- projects ---- */
 /* Projects: The Teak Stories "Featured Projects", first row (research/component-specs/projects/spec.md). Green heads → Niora ink, green year → terracotta */
+/* eyebrow cut (Hallmark 54/67); its line is kept as space above the h2 */
+/* 44px hit area */
+/* UX gate: sentences are 16px or more on phones (T09) */
 .c-proj{max-width:1440px;margin:0 auto;padding:0 52px 112px;font:300 16px/24px var(--sans)}
 .c-proj .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
-/* eyebrow cut (Hallmark 54/67); its line is kept as space above the h2 */
 .c-proj h2{padding-top:40px;font:300 44px/44px var(--serif);letter-spacing:-.015em}
 .c-proj .more{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:28px;font-size:14px;line-height:20px;font-weight:400}
 .c-proj .more svg{width:14px;height:14px}
 .c-proj .more::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink)}
-.c-proj .more::before{content:"";position:absolute;inset:-12px 0} /* 44px hit area */
+.c-proj .more::before{content:"";position:absolute;inset:-12px 0}
 .c-proj .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:96px 40px}
 .c-proj article{grid-column:span 7}
 .c-proj article+article{grid-column:span 5;margin-top:128px}
@@ -217,30 +274,47 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 .c-proj .meta{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
 .c-proj .year{flex:none;margin-top:8px;font:500 14px/16.5px var(--sans);color:var(--terracotta-text)}
 .c-proj .desc{max-width:448px;margin-top:12px;font-size:14px;line-height:22.75px;color:var(--muted)}
-@media (max-width:1023px){.c-proj .more{display:inline-block;padding-top:24px;margin-top:-24px}}
-@media (max-width:767px){
-  .c-proj{padding:0 20px 112px}
-  .c-proj h2{font-size:30px;line-height:36px}
-  .c-proj .more{display:none}
-  .c-proj .grid{grid-template-columns:minmax(0,1fr)}
-  .c-proj article,.c-proj article+article{grid-column:auto;margin-top:0}
-  .c-proj .ph img{height:60vh}
-  .c-proj h3{font-size:24px;line-height:32px}
+@media(max-width:1023px){
+.c-proj .more{display:inline-block;padding-top:24px;margin-top:-24px}
 }
-/* UX gate: sentences are 16px or more on phones (T09) */
-@media (max-width:767px){.c-proj .meta,.c-proj .desc{font-size:16px;line-height:24px}}
-
-@media(max-width:767px){.c-proj{padding-bottom:72px}.c-proj .head{margin-bottom:32px}.c-proj h2{padding-top:0}.c-proj .grid{gap:56px}.c-proj .cap{margin-top:16px}.c-proj .desc{margin-top:8px}}
+@media(max-width:767px){
+.c-proj{padding:0 20px 112px;padding-bottom:72px}
+.c-proj h2{font-size:30px;line-height:36px;padding-top:0}
+.c-proj .more{display:none}
+.c-proj .grid{grid-template-columns:minmax(0,1fr);gap:56px}
+.c-proj article{grid-column:auto;margin-top:0}
+.c-proj article+article{grid-column:auto;margin-top:0}
+.c-proj .ph img{height:60vh}
+.c-proj h3{font-size:24px;line-height:32px}
+.c-proj .meta{font-size:16px;line-height:24px}
+.c-proj .desc{font-size:16px;line-height:24px;margin-top:8px}
+.c-proj .head{margin-bottom:32px}
+.c-proj .cap{margin-top:16px}
+}
+@media(min-width:768px){
+.c-proj{max-width:none;padding:120px 48px;background:var(--cream)}
+.c-proj h2{padding-top:0}
+.c-proj .grid{display:block}
+.c-proj article:first-child .ph{margin:0 -48px}
+.c-proj article:first-child .ph img{height:620px}
+.c-proj article:first-child .cap{max-width:640px}
+.c-proj article:first-child .desc{max-width:640px}
+.c-proj article+article{position:relative;width:55%;margin:120px 0 0 auto}
+.c-proj article+article:before{content:"";position:absolute;z-index:0;background:var(--band);inset:80px -48px -48px -80px}
+.c-proj article+article>*{position:relative}
+.c-proj article+article .ph img{height:620px}
+}
 /* ---- why ---- */
 /* Why us: Kalavya Atelier "The Kalavya Difference" (research/component-specs/why/spec.md). Gradient band → Niora band; Aragusha → Cormorant (+8%); Manrope → Plus Jakarta Sans. Lead + 5 rows restored from the Kalavya composition. */
-.c-why{background:var(--band);padding:56px 76px;font:300 16px/27.2px var(--sans)}
+/* kicker cut (Hallmark 54/67); its 20.4px line + 8px gap is kept as space */
+/* 44px hit area */
+.c-why{background:var(--band);padding:56px 76px;font:300 16px/27.2px var(--sans);padding-top:72px;padding-bottom:72px}
 .c-why .shell{display:grid;grid-template-columns:414fr 648fr;gap:20px 64px;align-items:center;max-width:1126px;margin:0 auto}
 .c-why .intro{max-width:540px}
-/* kicker cut (Hallmark 54/67); its 20.4px line + 8px gap is kept as space */
-.c-why h2{max-width:340px;padding-top:28px;font:400 36px/35.35px var(--serif);letter-spacing:-.008em}
+.c-why h2{max-width:340px;font:400 36px/35.35px var(--serif);letter-spacing:-.008em;padding-top:0}
 .c-why .lead{max-width:490px;margin-top:16px;font:300 16px/25.92px var(--sans);color:var(--muted)}
 .c-why ol{border-top:1px solid var(--rule)}
-.c-why li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--rule)}
+.c-why li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding:16px 4px}
 .c-why .n{font:700 14px/14px var(--sans);color:var(--terracotta-text);font-variant-numeric:tabular-nums}
 .c-why h3{font:400 20px/21.11px var(--serif);letter-spacing:-.004em;text-wrap:balance}
 .c-why .close{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:16px;border-top:1px solid var(--rule)}
@@ -248,57 +322,73 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 .c-why .pill{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 16px;border:1px solid var(--rule-strong);border-radius:999px;font:500 14px/18.67px var(--sans);transition:background-color .3s var(--ease)}
 .c-why .pill svg{width:12px;height:12px}
 .c-why .pill:hover{background:var(--cream)}
-.c-why .pill::after{content:"";position:absolute;inset:-7px 0} /* 44px hit area */
-@media (max-width:767px){
-  .c-why{padding:36px 20px 40px}
-  .c-why .shell{grid-template-columns:minmax(0,1fr);gap:24px 40px}
-  .c-why h2{max-width:none;font-size:36px;line-height:35.34px}
-  .c-why .lead{margin-top:16px;font-size:16px;line-height:25.9px}
-  .c-why li{grid-template-columns:27px minmax(0,1fr);gap:8px;padding:12px 0}
-  .c-why .close{flex-direction:column;align-items:flex-start;gap:20px;padding-top:24px}
-  .c-why .close p{font-size:24px;line-height:28.4px}
+.c-why .pill::after{content:"";position:absolute;inset:-7px 0}
+@media(max-width:767px){
+.c-why{padding:56px 20px}
+.c-why .shell{grid-template-columns:minmax(0,1fr);gap:24px 40px}
+.c-why h2{max-width:none;font-size:36px;line-height:35.34px}
+.c-why .lead{margin-top:16px;font-size:16px;line-height:25.9px}
+.c-why li{grid-template-columns:27px minmax(0,1fr);gap:8px;padding:20px 0}
+.c-why .close{flex-direction:column;align-items:flex-start;gap:20px;padding-top:24px}
+.c-why .close p{font-size:24px;line-height:28.4px}
+.c-why h3{font-size:20px;line-height:24px}
 }
-
-.c-why{padding-top:72px;padding-bottom:72px}.c-why h2{padding-top:0}.c-why li{padding:16px 4px}
-@media(max-width:767px){.c-why{padding:56px 20px}.c-why li{padding:20px 0}.c-why h3{font-size:20px;line-height:24px}}
+@media(min-width:768px){
+.c-why{background:var(--brown);color:var(--cream);padding:120px 48px}
+.c-why .shell{max-width:none;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.c-why h2{font-size:44px;line-height:1.05;max-width:440px}
+.c-why .lead{color:var(--sand)}
+.c-why ol{display:grid;grid-template-columns:1fr 1fr;border-color:var(--rule-on-dark)}
+.c-why li{display:block;min-height:160px;padding:24px;border-color:var(--rule-on-dark)}
+.c-why li:nth-child(odd){border-right:1px solid var(--rule-on-dark)}
+.c-why .n{display:block;color:var(--sand);margin-bottom:16px}
+.c-why h3{font-size:24px;line-height:1.2}
+.c-why .close{border-color:var(--rule-on-dark);padding-top:32px}
+.c-why .close p{font-size:30px;line-height:1.2}
+.c-why .pill{border-color:var(--cream);color:var(--cream)}
+.c-why .pill:hover{background:var(--cream);color:var(--brown)}
+.c-why .pill:focus-visible{outline-color:var(--cream)}
+}
 /* ---- process ---- */
 /* Process: Atelier Mayne "The process" (research/component-specs/process/spec.md). Mayne cream → Niora cream; olive ink → Niora ink; rust → terracotta; Editors Note → Cormorant (+10%); Instrument Sans → Plus Jakarta Sans */
-.c-proc{padding:112px 80px;background:var(--cream);font:400 16px/25.6px var(--sans)}
-.c-proc .in{max-width:1120px;margin:0 auto}
 /* label cut (Hallmark 54/67); its 16px line + 18px gap is kept as space */
-.c-proc h2{margin:0 0 72px;padding-top:36px;font:400 60px/57.97px var(--serif)}
+/* decorative, aria-hidden */
+.c-proc{padding:112px 80px;background:var(--cream);font:400 16px/25.6px var(--sans);padding-top:96px;padding-bottom:96px}
+.c-proc .in{max-width:1120px;margin:0 auto}
+.c-proc h2{margin:0 0 72px;font:400 60px/57.97px var(--serif);font-size:44px;line-height:48px;padding-top:0;margin-bottom:48px}
 .c-proc ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
-.c-proc li{padding:44px 36px 44px 0;border-right:1px solid var(--rule)}
+.c-proc li{border-right:1px solid var(--rule);padding:44px 24px 44px 0}
 .c-proc li:last-child{border-right:0}
-.c-proc .num{margin:0 0 20px;font:400 60px/60px var(--serif);color:var(--numeral)} /* decorative, aria-hidden */
+.c-proc .num{margin:0 0 20px;font:400 60px/60px var(--serif);color:var(--terracotta-text);font-size:36px;line-height:40px;font-variant-numeric:tabular-nums}
 .c-proc .rule{width:18px;height:1px;margin:0 0 16px;background:var(--terracotta);opacity:.5}
 .c-proc h3{margin:0 0 12px;font:400 24px/34.91px var(--serif)}
-.c-proc p{font-size:14px;line-height:27.3px;color:var(--muted)}
-@media (max-width:767px){
-  .c-proc{padding:72px 20px}
-  .c-proc h2{font-size:30px;line-height:28.89px}
-  .c-proc ol{grid-template-columns:minmax(0,1fr);border-top:0}
-  .c-proc li{padding:36px 24px 36px 0;border-right:0;border-top:1px solid var(--rule)}
-}
-
-.c-proc{padding-top:96px;padding-bottom:96px}
-.c-proc h2{font-size:44px;line-height:48px;padding-top:0;margin-bottom:48px}
-.c-proc .num{color:var(--terracotta-text);font-size:36px;line-height:40px;font-variant-numeric:tabular-nums}
-.c-proc p{font-size:16px;line-height:24px}
-.c-proc li{padding:44px 24px 44px 0}
+.c-proc p{color:var(--muted);font-size:16px;line-height:24px}
 .c-proc li+li{padding-left:24px}
 @media(max-width:767px){
-  .c-proc{padding:72px 20px}
-  .c-proc h2{font-size:30px;line-height:36px;margin-bottom:32px}
-  .c-proc li,.c-proc li+li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;padding:20px 16px 20px 0;border-right:0;border-bottom:1px solid var(--rule)}
-  .c-proc .num{grid-column:1;grid-row:1 / 3;margin:0}
-  .c-proc .rule{display:none}
-  .c-proc h3{grid-column:2;margin:0 0 4px;line-height:28px}
-  .c-proc p{grid-column:2}
+.c-proc{padding:72px 20px}
+.c-proc h2{font-size:30px;line-height:36px;margin-bottom:32px}
+.c-proc ol{grid-template-columns:minmax(0,1fr);border-top:0}
+.c-proc li{border-top:1px solid var(--rule);display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;padding:20px 16px 20px 0;border-right:0;border-bottom:1px solid var(--rule)}
+.c-proc li+li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;padding:20px 16px 20px 0;border-right:0;border-bottom:1px solid var(--rule)}
+.c-proc .num{grid-column:1;grid-row:1 / 3;margin:0}
+.c-proc .rule{display:none}
+.c-proc h3{grid-column:2;margin:0 0 4px;line-height:28px}
+.c-proc p{grid-column:2}
+}
+@media(min-width:768px){
+.c-proc{padding-top:112px;padding-bottom:112px}
+.c-proc h2{font-size:60px;line-height:57.97px;padding-top:36px;margin-bottom:72px}
+.c-proc li{padding-right:36px}
+.c-proc .num{font-size:60px;line-height:60px}
+.c-proc p{font-size:14px;line-height:27.3px}
+.c-proc li+li{padding-left:24px}
 }
 /* ---- studio ---- */
 /* Studio story: Atelier Mayne "The practice" (research/component-specs/studio/spec.md). Same mapping as process; the italic second heading line becomes roman 300 in muted */
-.c-studio{display:grid;grid-template-columns:minmax(0,425fr) minmax(0,595fr);gap:100px;align-items:start;padding:112px 80px;background:var(--cream);font:400 16px/25.6px var(--sans)}
+/* label cut (Hallmark 54/67); its 16px line + 18px gap is kept as space */
+/* the reference's second heading line, as its own line */
+/* UX gate: sentences are 16px or more on phones (T09) */
+.c-studio{display:grid;grid-template-columns:minmax(0,425fr) minmax(0,595fr);gap:100px;align-items:start;padding:112px 80px;background:var(--cream);font:400 16px/25.6px var(--sans);padding-top:96px;padding-bottom:96px}
 .c-studio .vis{display:flex;flex-direction:column}
 .c-studio .arch{aspect-ratio:425/567;border-radius:9999px 9999px 0 0;overflow:hidden;background:var(--brown)}
 .c-studio .arch img{width:100%;height:100%;object-fit:cover}
@@ -306,29 +396,37 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 .c-studio .stat{padding:24px 24px 24px 0;border-right:1px solid var(--rule)}
 .c-studio .stat+.stat{padding:24px 24px;border-right:0}
 .c-studio .val{font:400 44px/40px var(--serif);color:var(--terracotta-text);font-variant-numeric:tabular-nums}
-.c-studio .lab,.c-studio .role{overflow-wrap:anywhere}
-.c-studio .lab{margin-top:4px;font-size:14px;line-height:18.67px;color:var(--muted)}
+.c-studio .lab{overflow-wrap:anywhere;margin-top:4px;font-size:14px;line-height:18.67px;color:var(--muted)}
+.c-studio .role{overflow-wrap:anywhere;font-size:14px;line-height:18.67px;color:var(--muted)}
 .c-studio .text{padding-top:16px}
-/* label cut (Hallmark 54/67); its 16px line + 18px gap is kept as space */
-.c-studio h2{padding-top:36px;font:400 60px/57.97px var(--serif)}
-.c-studio .lite{font:300 60px/57.97px var(--serif);color:var(--muted)} /* the reference's second heading line, as its own line */
+.c-studio h2{font:400 60px/57.97px var(--serif);padding-top:0;font-size:44px;line-height:48px}
+.c-studio .lite{font:300 60px/57.97px var(--serif);color:var(--muted);font-size:44px;line-height:48px}
 .c-studio .rule{width:36px;height:1px;margin:28px 0;background:var(--terracotta)}
-.c-studio .pull{margin:0 0 28px;font:italic 400 24px/35.48px var(--serif);color:var(--terracotta-text)}
-.c-studio .founder{display:flex;align-items:center;gap:20px;margin-top:44px;padding-top:28px;border-top:1px solid var(--rule)}
+.c-studio .pull{margin:0 0 28px;font:italic 400 24px/35.48px var(--serif);color:var(--terracotta-text);margin-bottom:0}
+.c-studio .founder{display:flex;align-items:center;gap:20px;border-top:1px solid var(--rule);margin-top:20px;padding-top:20px}
 .c-studio .av{display:grid;place-items:center;flex:none;width:75px;height:75px;border-radius:50%;background:var(--brown);color:var(--cream);font:500 24px/1 var(--serif)}
 .c-studio .name{margin:0 0 4px;font:400 20px/28.8px var(--serif)}
-.c-studio .role{font-size:14px;line-height:18.67px;color:var(--muted)}
-@media (max-width:767px){
-  .c-studio{grid-template-columns:minmax(0,1fr);gap:56px;padding:72px 20px}
-  .c-studio h2,.c-studio .lite{font-size:30px;line-height:28.89px}
+@media(max-width:767px){
+.c-studio{grid-template-columns:minmax(0,1fr);gap:32px;padding:72px 20px}
+.c-studio h2{font-size:30px;line-height:36px}
+.c-studio .lite{font-size:30px;line-height:36px}
+.c-studio .lab{font-size:16px;line-height:24px}
+.c-studio .role{font-size:16px;line-height:24px}
+.c-studio .text{padding-top:0}
 }
-/* UX gate: sentences are 16px or more on phones (T09) */
-@media (max-width:767px){.c-studio .lab,.c-studio .role{font-size:16px;line-height:24px}}
-
-.c-studio{padding-top:96px;padding-bottom:96px}.c-studio h2,.c-studio .lite{font-size:44px;line-height:48px}.c-studio h2{padding-top:0}.c-studio .pull{margin-bottom:0}.c-studio .founder{margin-top:20px;padding-top:20px}
-@media(max-width:767px){.c-studio{gap:32px;padding:72px 20px}.c-studio h2,.c-studio .lite{font-size:30px;line-height:36px}.c-studio .text{padding-top:0}}
+@media(min-width:768px){
+.c-studio{padding-top:96px;padding-bottom:96px;background:var(--band);grid-template-columns:repeat(2,minmax(0,1fr));gap:96px;padding:120px 48px}
+.c-studio .text{padding-top:0;align-self:stretch;display:flex;flex-direction:column}
+.c-studio .pull{flex:1 1 auto;display:flex;align-items:center;font-size:36px;line-height:48px}
+.c-studio .rule{width:100%;margin:32px 0;background:var(--rule)}
+.c-studio .founder{margin-top:0;padding-top:32px}
+.c-studio .val{font-size:60px;line-height:1}
+.c-studio .arch{aspect-ratio:1/1.25}
+}
 /* ---- enquiry ---- */
 /* Enquiry banner: House of Honey Ortega collection (research/component-specs/enquiry/spec.md). Full-bleed photo, card in cols 2–11, padding 102/8 (phone 96/8). Pink #edccbe → terracotta 25% on cream (same 1.35:1 step vs cream). Flower is a photo, not SVG: no ornament added. */
+/* House of Honey's ruled row, now holding the primary button */
+/* UX gate: sentences are 16px or more on phones (T09) */
 .c-enq{position:relative;padding:104px 8px;overflow:hidden;color:var(--ink)}
 .c-enq .photo{position:absolute;inset:0;z-index:0}
 .c-enq .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
@@ -340,43 +438,62 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terracotta-text);ou
 .c-enq .thumb{flex:none;width:112px;height:140px;object-fit:cover}
 .c-enq .act{display:flex;flex-direction:column;gap:24px;margin-top:52px}
 .c-enq h2{font:400 44px/39.32px var(--serif);letter-spacing:-.01em}
-.c-enq .rule{padding-top:16px;border-top:1px solid var(--ink)} /* House of Honey's ruled row, now holding the primary button */
+.c-enq .rule{padding-top:16px;border-top:1px solid var(--ink)}
 .c-enq .go{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:16px 28px;border-radius:9999px;background:var(--brown);color:var(--cream);font:500 14px/18.67px var(--sans);box-shadow:0 1px 2px var(--shadow-hair);transition:background-color .3s var(--ease)}
 .c-enq .go:hover{background:var(--ink)}
 .c-enq .go svg{width:14px;height:14px}
-@media (max-width:767px){
-  .c-enq .go{padding:12px 24px}
-  .c-enq{padding:96px 8px}
-  .c-enq .card{padding:12px}
-  .c-enq .grid{display:block;font-size:16px;line-height:20.8px}
-  .c-enq .card{grid-column:auto}
-  .c-enq .top .thumb{width:96px}
-  .c-enq h2{font-size:30px;line-height:26.79px}
+@media(max-width:767px){
+.c-enq .go{padding:12px 24px;font-size:16px;line-height:20px;display:flex;width:100%;justify-content:center}
+.c-enq{padding:72px 8px}
+.c-enq .card{padding:12px;grid-column:auto}
+.c-enq .grid{display:block;font-size:16px;line-height:20.8px}
+.c-enq .top .thumb{width:96px}
+.c-enq h2{font-size:36px;line-height:36px}
+.c-enq .act{margin-top:32px}
 }
-/* UX gate: sentences are 16px or more on phones (T09) */
-@media (max-width:767px){.c-enq .go{font-size:16px;line-height:20px}}
-
-@media(max-width:767px){.c-enq{padding:72px 8px}.c-enq h2{font-size:36px;line-height:36px}.c-enq .act{margin-top:32px}.c-enq .go{display:flex;width:100%;justify-content:center}}
+@media(min-width:768px){
+.c-enq{padding:120px 48px}
+.c-enq .grid{max-width:1440px;margin:auto}
+.c-enq .card{grid-column:1/-1;padding:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+.c-enq .top{display:contents}
+.c-enq .top p{grid-column:1;grid-row:1}
+.c-enq .thumb{grid-column:2;grid-row:1;justify-self:end;width:160px;height:200px}
+.c-enq .act{display:contents}
+.c-enq h2{grid-column:1;grid-row:2;line-height:1}
+.c-enq .rule{grid-column:2;grid-row:2;align-self:end}
+.c-enq .go{min-height:56px;padding:16px 32px}
+}@media(min-width:1100px){
+.c-enq .card{position:relative;gap:48px}
+.c-enq .thumb{position:absolute;top:48px;right:48px;grid-area:auto}
+.c-enq .rule{width:calc(100% - 184px)}
+}
 /* ---- footer ---- */
 /* Footer: Faulkner Architects footer (research/component-specs/footer/spec.md). Söhne → Plus Jakarta Sans; grey → Niora muted */
-.c-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 32px 32px;font:400 14px/19.6px var(--sans);letter-spacing:.03em;color:var(--muted)}
-.c-foot ul{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
-.c-foot a{position:relative;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:28px;transition:color .3s var(--ease)}
-.c-foot a:hover{color:var(--ink)}
-.c-foot a::after{content:"";position:absolute;inset:-14px -10px} /* 44px hit area */
-.c-foot .right{display:flex;gap:20px;align-items:flex-end}
-@media (max-width:1023px){.c-foot ul a{min-height:44px;padding:0 8px}.c-foot ul{gap:8px}}
-@media (max-width:767px){
-  .c-foot{flex-direction:column;align-items:center;padding:0 20px 20px;font-size:14px;line-height:16.33px;letter-spacing:.025em;gap:4px;text-align:center}
-  .c-foot .right{display:block;max-width:350px}
-  .c-foot .right p{display:inline}
-  .c-foot .right p+p::before{content:" · "}
-}
+/* 44px hit area */
 /* UX gate: sentences are 16px or more on phones (T09) */
-@media (max-width:767px){.c-foot p{font-size:16px;line-height:24px}}
-
-.c-foot{border-top:1px solid var(--rule);padding-top:20px;letter-spacing:0}.c-foot ul{justify-content:flex-start}.c-foot a{justify-content:flex-start}.c-foot a[href^="https"]::before{content:"↗";order:1;margin-left:8px}
-@media(max-width:767px){.c-foot{align-items:stretch;text-align:left;gap:24px;padding:0 20px 32px;font-size:16px;line-height:24px}.c-foot ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.c-foot li{min-width:0;border-bottom:1px solid var(--rule)}.c-foot a{overflow-wrap:anywhere}.c-foot ul a{min-height:48px;padding:0}.c-foot .right{max-width:none}.c-foot .right p{display:block}.c-foot .right p+p{margin-top:8px}.c-foot .right p+p::before{content:none}}
+.c-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 32px 32px;font:400 14px/19.6px var(--sans);color:var(--muted);border-top:1px solid var(--rule);padding-top:20px;letter-spacing:0}
+.c-foot ul{display:flex;flex-wrap:wrap;gap:20px;justify-content:flex-start}
+.c-foot a{position:relative;display:flex;align-items:center;min-width:44px;min-height:28px;transition:color .3s var(--ease);justify-content:flex-start}
+.c-foot a:hover{color:var(--ink)}
+.c-foot a::after{content:"";position:absolute;inset:-14px -10px}
+.c-foot .right{display:flex;gap:20px;align-items:flex-end}
+.c-foot a[href^="https"]::before{content:"↗";order:1;margin-left:8px}
+@media(max-width:1023px){
+.c-foot ul a{min-height:44px;padding:0 8px}
+.c-foot ul{gap:8px}
+}
+@media(max-width:767px){
+.c-foot{flex-direction:column;letter-spacing:0;align-items:stretch;text-align:left;gap:24px;padding:0 20px 32px;font-size:16px;line-height:24px}
+.c-foot .right{display:block;max-width:none}
+.c-foot .right p{display:block}
+.c-foot .right p+p::before{content:none}
+.c-foot p{font-size:16px;line-height:24px}
+.c-foot ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.c-foot li{min-width:0;border-bottom:1px solid var(--rule)}
+.c-foot a{overflow-wrap:anywhere}
+.c-foot ul a{min-height:48px;padding:0}
+.c-foot .right p+p{margin-top:8px}
+}
 .skip{position:absolute;left:16px;top:8px;z-index:60;padding:12px 16px;background:var(--brown);color:var(--cream);transform:translateY(-200%)}.skip:focus{transform:none}
 </style>
 </head>
